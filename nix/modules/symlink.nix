@@ -12,6 +12,7 @@
     ".claude/CLAUDE.md".source = symlink "${config.home.homeDirectory}/AGENTS.md";
     # plugin dir under ~/.claude/skills: auto-loads as gp@skills-dir, skills namespaced gp:<name>
     ".claude/skills/gp".source = symlink "${dotfiles}/agents/gp";
+    ".claude/skills/skill-search".source = symlink "${dotfiles}/agents/skills/skill-search";
     # third-party skill, read-only from the store; rev is a security-reviewed commit
     ".claude/skills/archify".source = "${pkgs.fetchFromGitHub {
       owner = "tt-a1i";
