@@ -36,6 +36,8 @@
 
   programs.direnv.enable = true;
 
+  programs.tmux.keyMode = "emacs";
+
   launchd.agents.brew-maintenance = {
     enable = true;
     config = {

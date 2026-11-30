@@ -60,7 +60,6 @@
 
       shell = "${pkgs.zsh}/bin/zsh";
       terminal = "xterm-256color";
-      keyMode = "emacs";
       shortcut = "o";
 
       extraConfig = ''

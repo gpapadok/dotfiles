@@ -10,6 +10,8 @@
     php
   ];
 
+  programs.tmux.keyMode = "vi";
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
