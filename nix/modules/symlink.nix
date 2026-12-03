@@ -1,4 +1,4 @@
-{ config, pkgs, dotfiles, symlink, ... }:
+{ config, pkgs, crit, dotfiles, symlink, ... }:
 
 {
   _module.args = {
@@ -20,6 +20,8 @@
       rev = "81c6be8d87090670c45d08a8f97f9d29c5af0bec";
       hash = "sha256-D8szuLyfSbZgKEwS9YDrVEZKJiK1YeLusSot63dP1sU=";
     }}/archify";
+    # crit plugin dir from the pinned flake input: loads as crit@skills-dir, so skills stay crit:<name>
+    ".claude/skills/crit".source = "${crit}/integrations/claude-code";
     # editors
     ".config/nvim".source = symlink "${dotfiles}/nvim";
   };
