@@ -13,7 +13,6 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 ## Working style
 
 - **Read before writing.** Find the existing pattern in the repo and follow it. Don't invent an approach when a reference implementation is sitting two files away.
-- **Small, reviewable diffs.** One concern per change. If a task fans out into 15 files, stop and tell me — it probably needs splitting.
 - **No speculative code.** No fallbacks for inputs that can't be missing, no `try/catch` around code that can't throw, no normalizers for shapes we already control, no wrappers/factories/options-objects for a single caller. Write the simple version first.
 - **No unrequested cleanup.** Don't reformat, rename, or "while I'm here" fix things outside the task. Mention them instead.
 - **Don't touch my uncommitted work.** If the working tree is dirty in files you'd modify, say so before proceeding.
