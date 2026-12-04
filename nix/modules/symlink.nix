@@ -9,7 +9,6 @@
   home.file = {
     # claude
     "AGENTS.md".source = symlink "${dotfiles}/agents/AGENTS.md";
-    ".claude/CLAUDE.md".source = symlink "${config.home.homeDirectory}/AGENTS.md";
     # plugin dir under ~/.claude/skills: auto-loads as gp@skills-dir, skills namespaced gp:<name>
     ".claude/skills/gp".source = symlink "${dotfiles}/agents/gp";
     ".claude/skills/skill-search".source = symlink "${dotfiles}/agents/skills/skill-search";
