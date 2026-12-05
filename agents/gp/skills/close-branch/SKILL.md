@@ -47,6 +47,3 @@ into later commands.
    force-push.
 
 Report: merge commit, beads closed, what was deleted, what is left to push.
-
-**Housekeeping on request:** `git branch --no-merged <target>` lists unmerged work;
-`git worktree list` plus `git branch --merged <target>` shows worktrees that are safe to remove.
