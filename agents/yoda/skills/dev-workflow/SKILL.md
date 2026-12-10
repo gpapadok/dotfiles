@@ -6,9 +6,9 @@ argument-hint: <ticket-id | plan-path> [merge | merge:<target-branch> | crit | p
 
 # Dev workflow
 
-Orchestrates the `gp` skills into one workflow. Invoking this skill authorizes: creating the
+Orchestrates the `yoda` skills into one workflow. Invoking this skill authorizes: creating the
 worktree, commits on the feature branch and, in a PR mode, pushing that branch and opening the PR.
-It merges only locally, through `gp:close-branch`, when the `finish` argument or the user's answer
+It merges only locally, through `yoda:close-branch`, when the `finish` argument or the user's answer
 in step 6 asks for it. It never pushes to `main`. Rules in the user's global CLAUDE.md take precedence
 over this skill.
 
@@ -18,7 +18,7 @@ over this skill.
 
 - `<work-item>`: ticket ID (bead or issue tracker key) or plan file path (see step 1).
 - `[finish]`, optional, how the work is handed over for review:
-  - `merge` / `merge:<target-branch>`: local merge with `gp:close-branch`, into the given target
+  - `merge` / `merge:<target-branch>`: local merge with `yoda:close-branch`, into the given target
     or the branch the work forked from. Nothing is pushed.
   - `crit`: local review with `crit:crit`. This argument is the user's explicit request for it.
     Nothing is pushed. Check `command -v crit` first; if it is missing, say so and wait for the
@@ -46,20 +46,20 @@ Create a todo per step and do them in order.
    first) and enter it with `EnterWorktree` (`path`), so it starts from the current HEAD. Put the
    ticket ID in the branch name, or derive the name from the plan title. Run the baseline tests; if
    they fail, stop and ask.
-3. **Implement.** With a plan, run `gp:execute-plan`; it chooses inline or subagent-per-task
+3. **Implement.** With a plan, run `yoda:execute-plan`; it chooses inline or subagent-per-task
    execution and says why. A small ticket with no plan is implemented inline. Either way, work
-   under `gp:testing` and `gp:functional-programming`. If the work item's type is `bug` (the
-   ticket's type), run `gp:debugging` first, then fix test-first. Subagent prompts must say:
-   invoke `gp:functional-programming` and `gp:testing` first.
-4. **Review in a clean context.** `gp:execute-plan`'s final review is this review. Without it, dispatch
-   a fresh reviewer on the most capable model with `gp:execute-plan`'s `reviewer-prompt.md` over the
+   under `yoda:testing` and `yoda:functional-programming`. If the work item's type is `bug` (the
+   ticket's type), run `yoda:debugging` first, then fix test-first. Subagent prompts must say:
+   invoke `yoda:functional-programming` and `yoda:testing` first.
+4. **Review in a clean context.** `yoda:execute-plan`'s final review is this review. Without it, dispatch
+   a fresh reviewer on the most capable model with `yoda:execute-plan`'s `reviewer-prompt.md` over the
    branch. Check every finding against the code before acting on it; push back on wrong ones with
    evidence.
 5. **Verify.** Run the repo's own test/lint/type-check wrapper and read the output before claiming
    anything.
 6. **Finish.** The `finish` argument decides; with none, ask: merge locally, PR, or keep the branch.
    Then stop and hand over.
-   - `merge` / `merge:<target-branch>`: `gp:close-branch`, with the target as its argument.
+   - `merge` / `merge:<target-branch>`: `yoda:close-branch`, with the target as its argument.
    - `pr` / `pr:<target-branch>`: push the branch and open a PR against the target (`main` for
      `pr`). Conventional Commit title; ticket ID in the body, or the plan file path when there is no
      ticket. Hand over the PR link. If the push or PR creation fails, report it and wait for the
@@ -70,5 +70,5 @@ Create a todo per step and do them in order.
 ## Reporting
 
 End with: PR link (or crit review), which executor ran and why, verification results (paste
-failures), mutation results (from `gp:execute-plan`, or `gp:testing`'s Mutation check for
+failures), mutation results (from `yoda:execute-plan`, or `yoda:testing`'s Mutation check for
 inline work), anything skipped or unverified.

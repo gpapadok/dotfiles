@@ -29,8 +29,8 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 1. Re-read the task's text; your memory of it is a summary. Note the SHA from `git rev-parse HEAD`
    as the task's BASE, and write that literal SHA into later commands and prompts: shell variables
    don't survive between Bash calls, and an empty BASE turns the diff into `..HEAD`, which is empty.
-2. Implement it under `gp:testing`, comparing every `Expected:` line against real output.
-   - Code is wrong → `gp:debugging`.
+2. Implement it under `yoda:testing`, comparing every `Expected:` line against real output.
+   - Code is wrong → `yoda:debugging`.
    - Plan is wrong → make the smallest change that satisfies the spec and append
      `Ruling: <what you decided> — <why> — <cost if wrong>` to a **Rulings** section in the plan.
 3. Commit as the plan says.
@@ -60,7 +60,7 @@ rest, run the full suite, and commit. List what you undid in the report.
 
 After Simplify, mutation-test `<PLAN_BASE>..HEAD`. If the project has a mutation
 tool, run it scoped to the changed files; don't add one. Otherwise, for every important behavior in
-the diff, apply the mutations from `gp:testing`'s Mutation check by hand, one at a time: run the
+the diff, apply the mutations from `yoda:testing`'s Mutation check by hand, one at a time: run the
 suite, then undo that edit by hand (never `git checkout`/`git restore` the file, which also discards
 uncommitted tests). Each surviving mutant gets a test that fails against it, or a stated reason it
 can't matter (equivalent, or behavior nothing relies on). Finish with only the new tests in

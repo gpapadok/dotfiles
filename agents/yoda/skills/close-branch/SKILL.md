@@ -45,7 +45,7 @@ into later commands.
    the target checked out → stop and ask; never move the user's checkout or carry their changes.
 7. **Merge.** `git -C <main> merge --ff-only <branch>`. Not fast-forward because the target moved →
    `EnterWorktree` with `path: <path>`, repeat step 5, then steps 6 and 7.
-8. **Clean up.** Remove the worktree only if it was created by `gp:dev-workflow` or by hand for
+8. **Clean up.** Remove the worktree only if it was created by `yoda:dev-workflow` or by hand for
    this work (under `.claude/worktrees/`, `.worktrees/` or `worktrees/`):
    `git -C <main> worktree remove <path>`; if git refuses because of uncommitted or untracked
    files, show them and ask — never `--force`. Then `git -C <main> branch -d <branch>`.

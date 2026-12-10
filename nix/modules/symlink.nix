@@ -10,8 +10,8 @@
     # claude
     "AGENTS.md".source = symlink "${dotfiles}/agents/AGENTS.md";
     ".claude/CLAUDE.md".source = symlink "${config.home.homeDirectory}/AGENTS.md";
-    # plugin dir under ~/.claude/skills: auto-loads as gp@skills-dir, skills namespaced gp:<name>
-    ".claude/skills/gp".source = symlink "${dotfiles}/agents/gp";
+    # plugin dir under ~/.claude/skills: auto-loads as yoda@skills-dir, skills namespaced yoda:<name>
+    ".claude/skills/yoda".source = symlink "${dotfiles}/agents/yoda";
     ".claude/skills/skill-search".source = symlink "${dotfiles}/agents/skills/skill-search";
     # third-party skill, read-only from the store; rev is a security-reviewed commit
     ".claude/skills/archify".source = "${pkgs.fetchFromGitHub {

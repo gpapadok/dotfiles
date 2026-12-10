@@ -18,7 +18,7 @@ Find the root cause before changing code. A fix for a cause you haven't found is
    difference, including ones that "can't matter".
 7. **One hypothesis at a time**: "X causes this because Y". Test it with the smallest change, one
    variable. Wrong → form a new hypothesis; don't stack fixes. Don't understand something → say so.
-8. **Fix test-first**: a failing test that reproduces the bug (`gp:testing`), then one fix for the
+8. **Fix test-first**: a failing test that reproduces the bug (`yoda:testing`), then one fix for the
    root cause, nothing bundled. Confirm the original symptom is gone and the full suite is green.
 
 **Three failed fixes → stop.** When each fix exposes a new problem somewhere else, the design is

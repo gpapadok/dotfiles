@@ -8,7 +8,7 @@ Personal dotfiles for user `gpapadok`. Three independent tool configs, plus codi
 - `nvim/` — Neovim config using `lazy.nvim` (conventions: `nvim/AGENTS.md`)
 - `emacs/` — Emacs config using `straight.el` + `use-package` (conventions: `emacs/AGENTS.md`)
 - `agents/AGENTS.md` — personal global agent instructions, linked to `~/AGENTS.md` and `~/.claude/CLAUDE.md`.
-- `agents/gp/` — the `gp` Claude Code plugin (skills in `agents/gp/skills/`, invoked as `gp:<skill>`; subagents in `agents/gp/agents/`, as `gp:<agent>`), linked to `~/.claude/skills/gp`, where Claude Code auto-loads it as `gp@skills-dir`.
+- `agents/yoda/` — the `yoda` Claude Code plugin (skills in `agents/yoda/skills/`, invoked as `yoda:<skill>`; subagents in `agents/yoda/agents/`, as `yoda:<agent>`), linked to `~/.claude/skills/yoda`, where Claude Code auto-loads it as `yoda@skills-dir`.
 
 `nix/modules/symlink.nix` creates those links (plus `~/.config/nvim`) as out-of-store symlinks: edits take effect immediately; only adding/removing a link needs a switch.
 
