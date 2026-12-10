@@ -46,6 +46,9 @@ unsure.
 
 ## Mutation check
 
-Before finishing, mutate the code in your head: wrong constant or argument, wrong branch, missing
-side effect, empty or default return, missing validation for empty, zero, nil, malformed or
-unauthorized input. Each realistic mutation should fail at least one test.
+Before finishing, list realistic mutations of the code: wrong constant or argument, wrong branch,
+missing side effect, empty or default return, missing validation for empty, zero, nil, malformed or
+unauthorized input. Apply the one or two riskiest for real and run the tests. If nothing fails,
+write a test that does. Then undo that edit by hand: never `git checkout`/`git restore` the file,
+which also discards your uncommitted work. Reason through the rest; each should fail at least one
+test.

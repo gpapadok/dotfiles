@@ -5,6 +5,7 @@ Fill in the placeholders and send this as the subagent's prompt.
 ```
 Review the changes in `git diff <BASE>..<HEAD>` against: <plan or task path, requirements>.
 Rulings the implementer made: <list or "none">.
+Surviving mutants and why each can't matter: <list or "none">.
 
 Read-only: don't change the working tree, index, HEAD or branches. Use git show/diff/log; for
 another revision, use a temporary worktree. Do the review yourself; don't spawn subagents.
@@ -14,6 +15,7 @@ Check:
   plan itself.
 - Correctness and edge cases, error handling, security.
 - Tests verify real behavior, not mocks.
+- Surviving mutants dismissed as harmless really are.
 - Fit with the surrounding code; migrations and backward compatibility where relevant.
 
 The spec doesn't list every input. Where it is silent, what a reasonable user would expect is the

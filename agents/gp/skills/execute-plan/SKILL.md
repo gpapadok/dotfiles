@@ -14,6 +14,9 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 - Read the plan and its spec once; where they conflict, the spec wins. One todo per task.
 - Progress lives in the plan file: tick each step's checkbox in the commit that completes it.
   After compaction, trust the ticks and `git log` over your memory; never redo a ticked task.
+- Before Task 1, record PLAN_BASE in the plan file: the literal SHA from `git rev-parse HEAD`.
+  Simplify, Mutation test and Final review run over `<PLAN_BASE>..HEAD`. Resuming with ticked
+  tasks, read it from the plan file; never derive it from a branch name.
 - Before Task 1, check every task's Consumes against the earlier task's Produces and resolve
   mismatches against the spec.
 - Choose the mode and state it in one line:
@@ -35,9 +38,9 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 **Subagent mode,** in addition:
 - Dispatch prompt: where the task fits (one line); "read Task N in `<plan path>`, it is your
   requirements"; interfaces and rulings from earlier tasks it touches; the report contract: status
-  (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commits, one-line test result, concerns.
-  No session history. It must not spawn subagents, and should report BLOCKED rather than guess on
-  an architectural choice.
+  (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commits, one-line test result, mutations
+  run and the test that caught each, concerns. No session history. It must not spawn subagents,
+  and should report BLOCKED rather than guess on an architectural choice.
 - Set the model explicitly: complete spec in 1-2 files → cheapest; multi-file integration →
   mid-tier; design judgment → most capable. Mid-tier is the floor for reviewers and for tasks
   described only in prose; cheap models take more turns on multi-step work.
@@ -47,14 +50,32 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
   `HEAD~1`) against the task text. Critical or Important findings go back to the same
   implementer; after 3 rounds, rule on what's left and log it.
 
+## Simplify
+
+When every task is ticked, run `simplify` on `<PLAN_BASE>..HEAD`. It applies its
+fixes to the working tree: read `git diff`, keep only the changes you judge high value, undo the
+rest, run the full suite, and commit. List what you undid in the report.
+
+## Mutation test
+
+After Simplify, mutation-test `<PLAN_BASE>..HEAD`. If the project has a mutation
+tool, run it scoped to the changed files; don't add one. Otherwise, for every important behavior in
+the diff, apply the mutations from `gp:testing`'s Mutation check by hand, one at a time: run the
+suite, then undo that edit by hand (never `git checkout`/`git restore` the file, which also discards
+uncommitted tests). Each surviving mutant gets a test that fails against it, or a stated reason it
+can't matter (equivalent, or behavior nothing relies on). Finish with only the new tests in
+`git diff`, the full suite green, and commit.
+
 ## Final review
 
-When every task is ticked, dispatch one fresh reviewer on the most capable model with
-[reviewer-prompt.md](reviewer-prompt.md) over `$(git merge-base <base> HEAD)..HEAD`, with the plan,
-spec and Rulings. Re-grade each finding by what a user would get if it shipped, not by whether the
-spec mentions the case. Fix Critical and Important in one pass, each with a failing test first,
-then the full suite green. List Minor findings; don't fix them.
+After the mutation test, dispatch one fresh reviewer on the most capable model with
+[reviewer-prompt.md](reviewer-prompt.md) over `<PLAN_BASE>..HEAD`, with the plan,
+spec, Rulings and the mutation results. Re-grade each finding by what a user would get if it
+shipped, not by whether the spec mentions the case. Fix Critical and Important in one pass, each
+with a failing test first, then the full suite green. List Minor findings; don't fix them.
 
 ## Report
 
-Rulings you made (with cost if wrong), deferred minor findings, final test results.
+Rulings you made (with cost if wrong), simplify changes you undid, mutation results (mutants run,
+killed, each survivor and how it was resolved), deferred minor findings,
+final test results.
