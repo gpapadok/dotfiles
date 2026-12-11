@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Independent review in a fresh context of an artifact (design doc, plan, spec, code diff) against given criteria. The prompt contains only the artifact (paths, or a diff range), the review criteria, and decisions already taken that the review should respect (Rulings). Never your own assessment of the artifact (that it works, is complete, or where the problems are), which would bias the review. Don't override the model.
+description: Independent review in a fresh context of an artifact (design doc, plan, spec, code diff) against given criteria. The prompt contains only the artifact (paths, or a diff range), the review criteria, and decisions already taken that the review should respect (Rulings). Never your own assessment of the artifact (that it works, is complete, or where the problems are), which would bias the review.
 tools: Read, Bash
 model: opus
 ---

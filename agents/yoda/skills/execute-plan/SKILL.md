@@ -29,7 +29,8 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 1. Re-read the task's text; your memory of it is a summary. Note the SHA from `git rev-parse HEAD`
    as the task's BASE, and write that literal SHA into later commands and prompts: shell variables
    don't survive between Bash calls, and an empty BASE turns the diff into `..HEAD`, which is empty.
-2. Implement it under `yoda:testing`, comparing every `Expected:` line against real output.
+2. Implement it under `yoda:testing` and `yoda:functional-programming`, comparing every
+   `Expected:` line against real output.
    - Code is wrong → `yoda:debugging`.
    - Plan is wrong → make the smallest change that satisfies the spec and append
      `Ruling: <what you decided> — <why> — <cost if wrong>` to a **Rulings** section in the plan.
@@ -37,7 +38,8 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 
 **Subagent mode,** in addition:
 - Dispatch prompt: where the task fits (one line); "read Task N in `<plan path>`, it is your
-  requirements"; interfaces and rulings from earlier tasks it touches; the report contract: status
+  requirements"; "invoke `yoda:functional-programming` and `yoda:testing` first"; interfaces and
+  rulings from earlier tasks it touches; the report contract: status
   (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commits, one-line test result, mutations
   run and the test that caught each, concerns. No session history. It must not spawn subagents,
   and should report BLOCKED rather than guess on an architectural choice.
@@ -46,9 +48,9 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
   described only in prose; cheap models take more turns on multi-step work.
 - One implementer at a time; they share the working tree.
 - On DONE, read `git diff <BASE>..HEAD` yourself; a success report is not evidence. Then a fresh
-  mid-tier reviewer with [reviewer-prompt.md](reviewer-prompt.md) on `<BASE>..HEAD` (never
-  `HEAD~1`) against the task text. Critical or Important findings go back to the same
-  implementer; after 3 rounds, rule on what's left and log it.
+  `yoda:reviewer` on a mid-tier model with [reviewer-prompt.md](reviewer-prompt.md) on
+  `<BASE>..HEAD` (never `HEAD~1`) against the task text. Critical or Important findings go back
+  to the same implementer; after 3 rounds, rule on what's left and log it.
 
 ## Simplify
 
@@ -59,16 +61,15 @@ rest, run the full suite, and commit. List what you undid in the report.
 ## Mutation test
 
 After Simplify, mutation-test `<PLAN_BASE>..HEAD`. If the project has a mutation
-tool, run it scoped to the changed files; don't add one. Otherwise, for every important behavior in
-the diff, apply the mutations from `yoda:testing`'s Mutation check by hand, one at a time: run the
-suite, then undo that edit by hand (never `git checkout`/`git restore` the file, which also discards
-uncommitted tests). Each surviving mutant gets a test that fails against it, or a stated reason it
-can't matter (equivalent, or behavior nothing relies on). Finish with only the new tests in
-`git diff`, the full suite green, and commit.
+tool, run it scoped to the changed files; don't add one. Otherwise, run `yoda:testing`'s
+Mutation check over every important behavior in the diff, applying each listed mutation for real,
+not only the riskiest. A surviving mutant may get a stated reason it can't matter (equivalent, or
+behavior nothing relies on) instead of a test. Finish with only the new tests in `git diff`, the
+full suite green, and commit.
 
 ## Final review
 
-After the mutation test, dispatch one fresh reviewer on the most capable model with
+After the mutation test, dispatch one fresh `yoda:reviewer` on the most capable model with
 [reviewer-prompt.md](reviewer-prompt.md) over `<PLAN_BASE>..HEAD`, with the plan,
 spec, Rulings and the mutation results. Re-grade each finding by what a user would get if it
 shipped, not by whether the spec mentions the case. Fix Critical and Important in one pass, each
