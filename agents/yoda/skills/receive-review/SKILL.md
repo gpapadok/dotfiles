@@ -1,9 +1,9 @@
 ---
-name: fixing-review-findings
+name: receive-review
 description: Use when the user wants to work through code review findings and fix them one at a time with their approval — findings from a GitHub PR review (a colleague's inline comments or review summary), from a review this agent just produced in the session (e.g. /code-review, ReportFindings), or from another agent's review pasted into the chat or saved to a file. Use it whenever the user says things like "let's fix the review comments", "address the PR feedback", "go through the findings", "fix what the reviewer found", or gives a PR number/URL together with fixing intent, even if they don't mention approving each one.
 ---
 
-# Fixing review findings
+# Receiving a review
 
 The user stays in control of every change. For each finding you explain the problem, propose a
 fix, and wait for their decision. Then you act on it and move on to the next finding, until none
