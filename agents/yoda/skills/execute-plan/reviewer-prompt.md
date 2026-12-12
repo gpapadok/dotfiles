@@ -14,6 +14,9 @@ Check:
 - Tests verify real behavior, not mocks.
 - Surviving mutants dismissed as harmless really are.
 - Fit with the surrounding code; migrations and backward compatibility where relevant.
+- Lowered bar: tests skipped or deleted, assertions removed or loosened; new lint or type
+  suppressions; relaxed lint, type-check, coverage or CI settings; stubs, empty catch blocks
+  or TODOs where the implementation belongs. Each is Important.
 
 Security problems are Critical; error-handling and test gaps are Important.
 ```
