@@ -27,3 +27,18 @@ Complements `skill-creator`, which owns the process (evals, baselines, descripti
 Prohibitions backfire on shape problems: agents negotiate with "don't X". Avoid nuance clauses
 ("don't X unless it matters"), which reopen the negotiation, and exemption clauses, which don't
 scope; restructure so the rule can't reach the exempt part.
+
+## Review
+
+Send the finished skill's path, plus the diff if it's an edit and any Rulings, to two
+`yoda:reviewer` subagents in parallel, one for each:
+
+- **Correctness:** the description triggers when it should; instructions are unambiguous and
+  don't contradict each other or other skills; no missing step or case; referenced files, skills,
+  agents, tools and commands exist.
+- **Brevity:** nothing said twice, covered by a skill loaded alongside this one, or done by the
+  agent without being told; no wordier than needed. Whatever changes behavior stays: triggers,
+  rules, rebuttals, template slots, conditions.
+
+Check each finding before acting on it. For an edit, fix what's in the changed parts and list the
+rest for the user. If a cut might change behavior, micro-test it.
