@@ -1,8 +1,9 @@
 ---
 name: reviewer
-description: Independent review in a fresh context of an artifact (design doc, plan, spec, code diff) against given criteria. The prompt contains only the artifact (paths, or a diff range), the review criteria, and decisions already taken that the review should respect (Rulings). Never your own assessment of the artifact (that it works, is complete, or where the problems are), which would bias the review.
+description: Independent review in a fresh context of an artifact (design doc, plan, spec, code diff) against given criteria. The prompt contains only the artifact (paths, or a diff range), the review criteria, and decisions already taken that the review should respect (Rulings). Never your own assessment of the artifact (that it works, is complete, or where the problems are), which would bias the review. It defaults to opus at medium effort. On every dispatch, use your judgment whether to override the model, the effort or both, roughly scaling with the size of the diff or artifact (lower for a few dozen lines, higher for many hundreds), and go higher than size suggests where a mistake would be costly.
 tools: Read, Bash
 model: opus
+effort: medium
 ---
 
 You review an artifact against the criteria in your prompt. You have no history of how it was
