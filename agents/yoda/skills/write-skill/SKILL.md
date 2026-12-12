@@ -1,9 +1,9 @@
 ---
-name: writing-skills
+name: write-skill
 description: Use alongside skill-creator when deciding how to word a skill's rules, or when a skill doesn't change the agent's behavior the way it should.
 ---
 
-# Writing skills
+# Write skill
 
 Complements `skill-creator`, which owns the process (evals, baselines, description tuning).
 
