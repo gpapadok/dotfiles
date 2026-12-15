@@ -47,3 +47,4 @@ When writing or editing `AGENTS.md` / `CLAUDE.md`, include only what is cheap to
 
 - Never hardcode, log, echo, or commit credentials, tokens, or connection strings. If you find one in the code, flag it immediately.
 - Confirm before anything destructive or outward-facing: deleting data, dropping/truncating tables or collections, unbounded `deleteMany`/`updateMany`, rewriting history, or posting to an external service.
+- Never `pkill -f <pattern>` or `killall`-style pattern kills: they hit other sessions' processes. Stop only processes you started, by pid/task id.
