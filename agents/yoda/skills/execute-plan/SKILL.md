@@ -79,4 +79,4 @@ with a failing test first, then the full suite green. List Minor findings; don't
 
 Rulings you made (with cost if wrong), simplify changes you undid, mutation results (mutants run,
 killed, each survivor and how it was resolved), deferred minor findings,
-final test results.
+final test results, and the 1–3 riskiest spots in the diff for the user to read first.
