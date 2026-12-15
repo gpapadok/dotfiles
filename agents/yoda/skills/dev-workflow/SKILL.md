@@ -1,7 +1,7 @@
 ---
 name: dev-workflow
 description: Use when the user hands over a work item — a ticket (a bead (`br`) ID or an issue tracker key), or an implementation plan with no ticket — and wants it implemented end to end.
-argument-hint: <ticket-id | plan-path> [merge | merge:<target-branch> | crit | pr | pr:<target-branch>]
+argument-hint: <ticket-id | plan-path> [step] [merge | merge:<target-branch> | crit | pr | pr:<target-branch>]
 ---
 
 # Dev workflow
@@ -14,9 +14,11 @@ over this skill.
 
 ## Arguments
 
-`$ARGUMENTS` is `<work-item> [finish]`. If the work item is missing, ask for it.
+`$ARGUMENTS` is `<work-item> [step] [finish]`. If the work item is missing, ask for it.
 
 - `<work-item>`: ticket ID (bead or issue tracker key) or plan file path (see step 1).
+- `[step]`, optional: step 3 stops for the user's review after each plan task (see
+  `yoda:execute-plan`). Omitted: no stops between tasks.
 - `[finish]`, optional, how the work is handed over (step 6): `merge` / `merge:<target-branch>`,
   `crit`, `pr` / `pr:<target-branch>`. Omitted: step 6 asks. Any other value: ask.
 
@@ -38,8 +40,8 @@ Create a todo per step and do them in order.
    first) and enter it with `EnterWorktree` (`path`), so it starts from the current HEAD. Put the
    ticket ID in the branch name, or derive the name from the plan title. Run the baseline tests; if
    they fail, stop and ask.
-3. **Implement.** With a plan, run `yoda:execute-plan`; it chooses inline or subagent-per-task
-   execution and says why. A small ticket with no plan is implemented inline. Either way, work
+3. **Implement.** With a plan, run `yoda:execute-plan` (with `step` if it was given); it chooses
+   inline or subagent-per-task execution and says why. A small ticket with no plan is implemented inline. Either way, work
    under `yoda:testing` and `yoda:functional-programming`. If the work item's type is `bug` (the
    ticket's type), run `yoda:debugging` first, then fix test-first.
 4. **Review in a clean context.** `yoda:execute-plan`'s final review is this review. Without it, dispatch

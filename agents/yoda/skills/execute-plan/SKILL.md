@@ -35,6 +35,10 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
    - Plan is wrong → make the smallest change that satisfies the spec and append
      `Ruling: <what you decided> — <why> — <cost if wrong>` to a **Rulings** section in the plan.
 3. Commit as the plan says.
+4. Only with `step`: after the commit (subagent mode: after the task's review is resolved), stop.
+   Report what the task changed and its test result, then end your turn; the next task starts
+   only after the user replies. This is the one stop the first paragraph's "without checking in"
+   does not cover.
 
 **Subagent mode,** in addition:
 - Dispatch prompt: where the task fits (one line); "read Task N in `<plan path>`, it is your
