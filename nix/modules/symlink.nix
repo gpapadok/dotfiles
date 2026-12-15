@@ -12,6 +12,8 @@
     ".claude/CLAUDE.md".source = symlink "${config.home.homeDirectory}/AGENTS.md";
     # plugin dir under ~/.claude/skills: auto-loads as yoda@skills-dir, skills namespaced yoda:<name>
     ".claude/skills/yoda".source = symlink "${dotfiles}/agents/yoda";
+    # br plugin: SessionStart hook injects br rules only in projects with .beads/
+    ".claude/skills/br".source = symlink "${dotfiles}/agents/br";
     ".claude/skills/skill-search".source = symlink "${dotfiles}/agents/skills/skill-search";
     # third-party skill, read-only from the store; rev is a security-reviewed commit
     ".claude/skills/archify".source = "${pkgs.fetchFromGitHub {

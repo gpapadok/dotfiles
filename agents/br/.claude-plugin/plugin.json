@@ -1,0 +1,8 @@
+{
+  "name": "br",
+  "description": "Rules for using the br (beads) issue tracker, injected only in projects that have a .beads/ directory.",
+  "version": "1.0.0",
+  "author": {
+    "name": "gpapadok"
+  }
+}
