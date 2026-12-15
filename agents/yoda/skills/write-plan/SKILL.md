@@ -9,6 +9,13 @@ Write for an engineer who knows the language but not this codebase or spec. The 
 decisions they can't make alone: which files, names and signatures, the spec's exact values, and
 which tests prove each task. Nothing else.
 
+**Missing context → no plan.** If the spec leaves business rules, a data or API shape, or the
+expected behavior open, return the open questions instead of a plan. A guess written as a
+decision looks settled to the implementer.
+
+**External APIs:** a step that relies on how a third-party API or SDK behaves cites current docs or
+an existing call in the repo. With neither, ask; memory of an API is not evidence.
+
 Save it where the repo or user says; otherwise `docs/plans/YYYY-MM-DD-<feature>.md`.
 
 **Header:** goal (one sentence), approach (2-3 sentences), spec path, and **Global constraints**:
@@ -19,7 +26,8 @@ spec.
 existing patterns.
 
 **Tasks:** each is the smallest unit with its own test cycle that a reviewer could accept or reject
-on its own. Fold setup, config and docs into the task that needs them.
+on its own. Fold setup, config and docs into the task that needs them. No time estimates: size is
+what a task touches.
 
 ````markdown
 ### Task N: <name>
@@ -45,5 +53,14 @@ or "add validation" are gaps.
 3. Inputs the spec implies but no test exercises (empty, malformed, concurrent, …) get a test in
    the task that owns the code.
 4. Mostly code blocks → replace bodies with signatures and assertions.
+5. Assume the plan is wrong: what breaks? Check auth, payments, background jobs, caching,
+   migrations and analytics. Each one a task touches gets a test, or a stated reason it can't
+   break.
 
-Ask the user to review the plan. Don't implement before they approve it.
+**Clean-context review:** dispatch a fresh `yoda:reviewer` with the plan and spec paths and these
+criteria: every spec requirement has a task; an engineer new to the codebase could do each step
+without guessing; names and signatures agree across tasks; the files and patterns named exist in
+the repo. Don't pass your own view of the plan. Check each finding against the spec and the code,
+fix the real ones, and push back on the rest with evidence.
+
+Ask the user to review the plan, listing the reviewer findings you rejected and why. Don't implement before they approve it.
