@@ -13,6 +13,7 @@
     "*~"
     "\\#*#"
     ".#*"
+    ".dir-locals.el"
   ];
 
   programs.zsh.shellAliases = {
