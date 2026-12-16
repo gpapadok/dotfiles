@@ -31,6 +31,7 @@
     init-misc
     init-config
     init-lsp
+    init-org
     helpers))
 
 (dolist (mod init-modules)

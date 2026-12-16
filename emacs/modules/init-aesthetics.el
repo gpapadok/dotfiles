@@ -33,9 +33,6 @@
   :init (setq golden-ratio-auto-scale t)
   :config (golden-ratio-mode t))
 
-(use-package org-bullets
-  :hook (org-mode . org-bullets-mode))
-
 (use-package beacon
   :config (beacon-mode 1))
 
