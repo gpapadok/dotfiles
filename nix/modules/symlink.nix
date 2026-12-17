@@ -12,6 +12,7 @@
     ".claude/CLAUDE.md".source = symlink "${config.home.homeDirectory}/AGENTS.md";
     # path-scoped rules (paths: frontmatter) load from ~/.claude/rules
     ".claude/rules/lisp.md".source = symlink "${dotfiles}/agents/rules/lisp.md";
+    ".claude/statusline.sh".source = symlink "${dotfiles}/agents/statusline.sh";
     # plugin dir under ~/.claude/skills: auto-loads as yoda@skills-dir, skills namespaced yoda:<name>
     ".claude/skills/yoda".source = symlink "${dotfiles}/agents/yoda";
     # br plugin: SessionStart hook injects br rules only in projects with .beads/
