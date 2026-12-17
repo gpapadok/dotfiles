@@ -44,10 +44,8 @@ Create a todo per step and do them in order.
    inline or subagent-per-task execution and says why. A small ticket with no plan is implemented inline. Either way, work
    under `yoda:testing` and `yoda:functional-programming`. If the work item's type is `bug` (the
    ticket's type), run `yoda:debugging` first, then fix test-first.
-4. **Review in a clean context.** `yoda:execute-plan`'s final review is this review. Without it, dispatch
-   a fresh `yoda:reviewer` on the most capable model with `yoda:execute-plan`'s
-   `reviewer-prompt.md` over the branch. Check every finding against the code before acting on it;
-   push back on wrong ones with evidence.
+4. **Review in a clean context.** `yoda:execute-plan`'s final review is this review. Without it, run
+   `yoda:clean-review` on the most capable model over the branch.
 5. **Verify.** Run the repo's own test/lint/type-check wrapper and read the output before claiming
    anything.
 6. **Finish.** The `finish` argument decides; with none, ask: merge locally, crit review, PR, or

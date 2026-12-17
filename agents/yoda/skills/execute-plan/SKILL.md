@@ -51,10 +51,9 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
   mid-tier; design judgment → most capable. Mid-tier is the floor for reviewers and for tasks
   described only in prose; cheap models take more turns on multi-step work.
 - One implementer at a time; they share the working tree.
-- On DONE, read `git diff <BASE>..HEAD` yourself; a success report is not evidence. Then a fresh
-  `yoda:reviewer` on a mid-tier model with [reviewer-prompt.md](reviewer-prompt.md) on
-  `<BASE>..HEAD` (never `HEAD~1`) against the task text. Critical or Important findings go back
-  to the same implementer; after 3 rounds, rule on what's left and log it.
+- On DONE, read `git diff <BASE>..HEAD` yourself; a success report is not evidence. Then
+  `yoda:clean-review` on a mid-tier model on `<BASE>..HEAD` against the task text. Critical or
+  Important findings go back to the same implementer; after 3 rounds, rule on what's left and log it.
 
 ## Simplify
 
@@ -73,9 +72,8 @@ full suite green, and commit.
 
 ## Final review
 
-After the mutation test, dispatch one fresh `yoda:reviewer` on the most capable model with
-[reviewer-prompt.md](reviewer-prompt.md) over `<PLAN_BASE>..HEAD`, with the plan,
-spec, Rulings and the mutation results. Re-grade each finding by what a user would get if it
+After the mutation test, run `yoda:clean-review` on the most capable model over `<PLAN_BASE>..HEAD`, with the
+plan, spec, Rulings and the mutation results. Re-grade each finding by what a user would get if it
 shipped, not by whether the spec mentions the case. Fix Critical and Important in one pass, each
 with a failing test first, then the full suite green. List Minor findings; don't fix them.
 

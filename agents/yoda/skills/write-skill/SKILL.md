@@ -30,8 +30,8 @@ scope; restructure so the rule can't reach the exempt part.
 
 ## Review
 
-Send the finished skill's path, plus the diff if it's an edit and any Rulings, to two
-`yoda:reviewer` subagents in parallel, one for each:
+Run two `yoda:clean-review`s in parallel on the finished skill's path, plus the diff if it's an
+edit and any Rulings, one for each:
 
 - **Correctness:** the description triggers when it should; instructions are unambiguous and
   don't contradict each other or other skills; no missing step or case; referenced files, skills,
