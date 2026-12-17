@@ -30,7 +30,7 @@ scope; restructure so the rule can't reach the exempt part.
 
 ## Review
 
-Run two `yoda:clean-review`s in parallel on the finished skill's path, plus the diff if it's an
+Run two `yoda:review`s in parallel on the finished skill's path, plus the diff if it's an
 edit and any Rulings, one for each:
 
 - **Correctness:** the description triggers when it should; instructions are unambiguous and

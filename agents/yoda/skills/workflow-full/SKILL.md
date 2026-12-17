@@ -1,14 +1,14 @@
 ---
-name: dev-workflow
-description: Use when the user hands over a work item — a ticket (a bead (`br`) ID or an issue tracker key), or an implementation plan with no ticket — and wants it implemented end to end.
+name: workflow-full
+description: Use only when invoked by `yoda:workflow`, for work that is not skill-only or light.
 argument-hint: <ticket-id | plan-path> [step] [merge | merge:<target-branch> | crit | pr | pr:<target-branch>]
 ---
 
-# Dev workflow
+# Full dev workflow: isolate, implement with tests, review, verify, finish
 
 Orchestrates the `yoda` skills into one workflow. Invoking this skill authorizes: creating the
 worktree, commits on the feature branch and, in a PR mode, pushing that branch and opening the PR.
-It merges only locally, through `yoda:close-branch`, when the `finish` argument or the user's answer
+It merges only locally, through `yoda:wrap-up`, when the `finish` argument or the user's answer
 in step 6 asks for it. It never pushes to `main`. Rules in the user's global CLAUDE.md take precedence
 over this skill.
 
@@ -35,22 +35,19 @@ Create a todo per step and do them in order.
    - For a ticket, find the plan in its body or in the file it points to. No plan is fine when the
      task is small and well scoped: the ticket is the spec. If it is neither, stop and ask.
    - Bead only: after the spec check passes, `br update <id> --claim`.
-2. **Isolate.** If already in a linked worktree, use it; never nest one. Otherwise create one with
-   `git worktree add .claude/worktrees/<name> -b <branch> HEAD` (check the path is git-ignored
-   first) and enter it with `EnterWorktree` (`path`), so it starts from the current HEAD. Put the
-   ticket ID in the branch name, or derive the name from the plan title. Run the baseline tests; if
-   they fail, stop and ask.
+2. **Isolate.** `yoda:worktree` Create. Put the ticket ID in the branch name, or derive the name
+   from the plan title. Run the baseline tests; if they fail, stop and ask.
 3. **Implement.** With a plan, run `yoda:execute-plan` (with `step` if it was given); it chooses
    inline or subagent-per-task execution and says why. A small ticket with no plan is implemented inline. Either way, work
-   under `yoda:testing` and `yoda:functional-programming`. If the work item's type is `bug` (the
-   ticket's type), run `yoda:debugging` first, then fix test-first.
+   under `yoda:test` and `yoda:functional-programming`. If the work item's type is `bug` (the
+   ticket's type), run `yoda:debug` first, then fix test-first.
 4. **Review in a clean context.** `yoda:execute-plan`'s final review is this review. Without it, run
-   `yoda:clean-review` on the most capable model over the branch.
+   `yoda:review` on the most capable model over the branch.
 5. **Verify.** Run the repo's own test/lint/type-check wrapper and read the output before claiming
    anything.
 6. **Finish.** The `finish` argument decides; with none, ask: merge locally, crit review, PR, or
    keep the branch as is. Then stop and hand over.
-   - `merge` / `merge:<target-branch>`: `yoda:close-branch`, with the target as its argument (none:
+   - `merge` / `merge:<target-branch>`: `yoda:wrap-up`, with the target as its argument (none:
      the branch the work forked from). Nothing is pushed.
    - `pr` / `pr:<target-branch>`: push the branch and open a PR against the target (`main` for
      `pr`). Conventional Commit title; ticket ID in the body, or the plan file path when there is no
@@ -63,5 +60,5 @@ Create a todo per step and do them in order.
 ## Reporting
 
 End with: PR link (or crit review), which executor ran and why, verification results (paste
-failures), mutation results (from `yoda:execute-plan`, or `yoda:testing`'s Mutation check for
+failures), mutation results (from `yoda:execute-plan`, or `yoda:test`'s Mutation check for
 inline work), anything skipped or unverified.

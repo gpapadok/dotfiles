@@ -57,7 +57,7 @@ or "add validation" are gaps.
    migrations and analytics. Each one a task touches gets a test, or a stated reason it can't
    break.
 
-**Clean-context review:** run `yoda:clean-review` with the plan and spec paths and these
+**Clean-context review:** run `yoda:review` with the plan and spec paths and these
 criteria: every spec requirement has a task; an engineer new to the codebase could do each step
 without guessing; names and signatures agree across tasks; the files and patterns named exist in
 the repo. Fix the real findings against the spec and the code.

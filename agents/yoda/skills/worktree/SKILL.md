@@ -5,7 +5,7 @@ description: Use when work must be isolated in a git worktree, or a linked workt
 
 # Worktree
 
-Shell variables don't survive between Bash calls: write each noted value literally into later
+Callers name a section below ("`yoda:worktree` Create"). Shell variables don't survive between Bash calls: write each noted value literally into later
 commands.
 
 ## State

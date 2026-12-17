@@ -1,9 +1,9 @@
 ---
-name: debugging
+name: debug
 description: Use when encountering a bug, test failure, build failure or unexpected behavior, before proposing a fix.
 ---
 
-# Debugging
+# Debug
 
 Find the root cause before changing code. A fix for a cause you haven't found is a guess.
 

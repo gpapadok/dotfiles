@@ -1,10 +1,10 @@
 ---
-name: close-branch
+name: wrap-up
 description: Use when a feature branch's work is done and the user wants it wrapped up — consolidated, merged into the integration branch, beads closed, branch and worktree removed.
 argument-hint: [target-branch]
 ---
 
-# Close branch
+# Wrap up
 
 Invoking this skill authorizes a local merge and deleting the merged branch and its worktree.
 Pushing and deleting remote branches need the user's explicit request.
@@ -41,8 +41,8 @@ into later commands.
    the target checked out → stop and ask; never move the user's checkout or carry their changes.
 7. **Merge.** `git -C <main> merge --ff-only <branch>`. Not fast-forward because the target moved →
    `yoda:worktree` Enter `<path>`, repeat step 5, then steps 6 and 7.
-8. **Clean up.** `yoda:worktree` Remove `<path>`; a worktree it won't remove is kept. Then
-   `git -C <main> branch -d <branch>`.
+8. **Clean up.** `yoda:worktree` Remove `<path>`, only if it was created for this work; otherwise
+   keep it. Then `git -C <main> branch -d <branch>`.
 9. **Push** only on explicit request: `git push origin <target>`, and
    `git push origin --delete <branch>` if it exists on the remote. Rejected → report it; never
    force-push.

@@ -1,9 +1,9 @@
 ---
-name: testing
+name: test
 description: Use when implementing a feature or bugfix, or when writing, changing or reviewing tests or mocks.
 ---
 
-# Testing
+# Test
 
 ## Cycle
 
