@@ -12,6 +12,9 @@ Complements `skill-creator`, which owns the process (evals, baselines, descripti
 - **Micro-test wording before full scenarios:** fresh context per sample, a no-guidance control,
   5+ samples per variant, and read every match yourself. Wording that works makes samples
   converge; five different interpretations mean it doesn't bind yet.
+- **Lean.** Every line must change what the agent does; a line it would follow anyway, or that
+  repeats another skill or line, is cost. Write the shortest wording that binds, then cut again
+  after the micro-tests; longer is not safer.
 - **Description:** triggers only. Never summarize the workflow; an agent that reads a summary
   follows it instead of the skill.
 
