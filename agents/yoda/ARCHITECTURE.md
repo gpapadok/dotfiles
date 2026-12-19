@@ -12,14 +12,11 @@ flowchart TD
   R --> S[workflow-skill]
 
   F --> EP[execute-plan]
-  F --> CB[wrap-up]
-  L --> CB
-  S --> CB
+  R --> CB[wrap-up]
+  F ~~~ CB
   S --> WS[write-skill]
 
-  F --> WT[worktree]
-  L --> WT
-  S --> WT
+  R --> WT[worktree]
   CB --> WT
   F --> CR[review]
   L --> CR

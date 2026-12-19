@@ -5,7 +5,8 @@ A skill references only skills of a lower layer. A skill's layer is what its `SK
 1. **Leaf** — references no `yoda:` skill (a `yoda:` agent such as `reviewer` is fine).
 2. **Composite** — references leaves only.
 3. **Workflow** — `workflow-*`: references leaves and composites.
-4. **Router** — `workflow`: references the workflows only.
+4. **Router** — `workflow`: references the workflows, and the leaves and composites its shared
+   steps use.
 
 A leaf never mentions an orchestrator and never calls another leaf; composites and workflows do
 the sequencing. Code two skills share becomes a leaf, not a file one skill reads from another.
