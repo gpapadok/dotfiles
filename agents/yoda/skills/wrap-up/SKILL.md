@@ -29,11 +29,10 @@ into later commands.
    every command until the merge runs outside `<path>`. `yoda:worktree` Leave; if `pwd`
    is still inside `<path>` → stop and give the user one line to type at the Claude Code prompt, dropping
    `worktree remove` and `branch -d` if step 8 keeps the worktree:
-   `!test -z "$(git -C <main> status --porcelain --untracked-files=no)" && test "$(git -C <main> branch --show-current)" = <target> && git -C <main> merge --ff-only <branch> && git -C <main> worktree remove <path> && git -C <main> branch -d <branch>`.
-   `pwd` outside `<path>` → check the main checkout:
-   `git -C <main> status --porcelain --untracked-files=no` and `git -C <main> branch --show-current`. Modified or staged files there, or a branch other than
-   the target checked out → stop and ask; never move the user's checkout or carry their changes.
-7. **Merge.** `git -C <main> merge --ff-only <branch>`. Not fast-forward because the target moved →
+   `!test "$(git -C <main> branch --show-current)" = <target> && git -C <main> merge --ff-only <branch> && git -C <main> worktree remove <path> && git -C <main> branch -d <branch>`.
+   `pwd` outside `<path>` → `git -C <main> branch --show-current`. A branch other than
+   the target checked out → stop and ask; never move the user's checkout. Uncommitted changes there are fine.
+7. **Merge.** `git -C <main> merge --ff-only <branch>`. Refused because uncommitted changes there overlap the merge → stop and ask; never stash or carry them. Not fast-forward because the target moved →
    `yoda:worktree` Enter `<path>`, repeat step 5, then steps 6 and 7.
 8. **Clean up.** `yoda:worktree` Remove `<path>`, only if it was created for this work; otherwise
    keep it. Then `git -C <main> branch -d <branch>`.
