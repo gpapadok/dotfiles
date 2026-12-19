@@ -1,12 +1,12 @@
 ---
 name: wrap-up
-description: Use when a feature branch's work is done and the user wants it wrapped up — consolidated, merged into the integration branch, beads closed, branch and worktree removed.
+description: Use when a feature branch's work is done and the user wants it wrapped up — tidied, merged into the integration branch, beads closed, branch and worktree removed.
 argument-hint: [target-branch]
 ---
 
 # Wrap up
 
-Invoking this skill authorizes a local merge and deleting the merged branch and its worktree.
+Invoking this skill authorizes rewriting unpushed history, a local merge and deleting the merged branch and its worktree.
 Pushing and deleting remote branches need the user's explicit request.
 
 Shell variables don't survive between Bash calls: note each value below and write it literally
@@ -18,13 +18,7 @@ into later commands.
    (`dev`, `devel`, `master`, …). Not obvious → ask; a merge into the wrong base is expensive to
    undo. The first entry of `git worktree list --porcelain` is the main checkout; its `branch`
    other than the target → stop and ask.
-3. **Consolidate** (unpushed branches only). Note `git rev-parse HEAD` as OLD_HEAD and
-   `git merge-base <target> HEAD` as BASE. Fold a small commit that only fixes the commit right
-   before it into that commit; leave commits that touch several earlier ones alone. No large
-   rewrites. Without `rebase -i`: `git reset --hard <BASE>`, then per group
-   `git cherry-pick -n <feat> <fix>… && git commit -C <feat>`, plain `cherry-pick` for the rest.
-   `git diff <OLD_HEAD> HEAD` must be empty; if it isn't, or a cherry-pick conflicts,
-   `git reset --hard <OLD_HEAD>` and report.
+3. **Fixup** (unpushed branches only). `yoda:fixup` with the target. It stopped or reverted → report and stop.
 4. **Beads** (repo has `.beads/`): for each bead the branch implemented,
    `br close <id> -r "<what was done, commit>"`, then `br sync --flush-only` and commit `.beads/` on
    the branch.
