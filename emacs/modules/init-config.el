@@ -7,7 +7,9 @@
   ((prog-mode . display-line-numbers-mode)
    (before-save . delete-trailing-whitespace)
    (emacs-lisp-mode . flymake-mode)
-   (emacs-startup . display-startup-time))
+   (emacs-startup . display-startup-time)
+   (markdown-mode . visual-line-mode)
+   (markdown-mode . visual-wrap-prefix-mode))
 
   :bind
   (("C-c l" . insert-lambda)
