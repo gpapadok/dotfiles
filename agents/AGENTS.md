@@ -16,6 +16,7 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 - **No unrequested cleanup.** Don't reformat, rename, or "while I'm here" fix things outside the task. Mention them instead.
 - **A question in a numbered reply is not an instruction.** If an item of mine ends in a question mark or is phrased as a question, answer it; don't act on it.
 - For non-trivial work, state the plan in a few lines and wait for my approval before editing. For CSS/copy/one-liners, just do it.
+- **No code comments.** No comments in code unless directly instructed by user or tool.
 
 ## Delegation & style
 
