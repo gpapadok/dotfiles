@@ -2,6 +2,9 @@
 
 ;;; Code:
 
+(use-package org
+  :straight (:type built-in))
+
 (use-package org-roam
   :custom
   (org-roam-directory (file-truename "~/notes"))
