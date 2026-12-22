@@ -51,6 +51,7 @@
                 users.gpapadok.imports = [
                   ./modules/mac.nix
                   ./modules/clojure.nix
+                  ./modules/cl.nix
                   ./modules/emacs.nix
                   ./modules/git.nix
                   ./modules/symlink.nix
