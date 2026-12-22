@@ -32,7 +32,6 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 ## Git & shipping
 
 - I often amend commits myself to reword them. Moved or amended history on a branch you're working on isn't a sign something went wrong — don't flag it as suspicious or ask if it was intentional.
-- [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`. Reference a ticket ID when one exists; never invent one.
 - Never commit or push unless I ask. Never push to `main`/`master`, never force-push a shared branch, never `--no-verify`.
 - Branch naming: `type/short-description`.
 - Keep commit messages factual about what changed and why. No changelog essays.
