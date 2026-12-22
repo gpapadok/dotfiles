@@ -18,6 +18,7 @@
 
   programs.zsh.shellAliases = {
     spacemacs = "emacs --init-directory=~/.spacemacs.d";
+    emacs-kickstart ="launchctl kickstart -k gui/$(id -u)/org.nix-community.home.emacs";
   };
 
   launchd.agents.emacs = {
