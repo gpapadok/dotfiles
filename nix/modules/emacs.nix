@@ -7,6 +7,7 @@
 
   home.file = {
     ".emacs.d/gpapadok".source = symlink "${dotfiles}/emacs";
+    ".emacs.d/straight/versions/default.el".source = symlink "${dotfiles}/emacs/straight-versions.el";
   };
 
   programs.git.ignores = [
