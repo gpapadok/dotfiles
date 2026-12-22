@@ -2,6 +2,11 @@
 
 ;;; Code:
 
+(use-package warnings
+  :straight (:type built-in)
+  :config
+  (add-to-list 'warning-inhibit-types '(files missing-lexbind-cookie)))
+
 (use-package emacs
   :hook
   ((prog-mode . display-line-numbers-mode)

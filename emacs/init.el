@@ -22,14 +22,14 @@
 (add-to-list 'load-path (expand-file-name "gpapadok/modules" user-emacs-directory))
 
 (defvar init-modules
-  '(init-python
+  '(init-config
+    init-python
     init-theme
     init-aesthetics
     init-clojure
     init-common-lisp
     init-util
     init-misc
-    init-config
     init-lsp
     init-org
     helpers))
