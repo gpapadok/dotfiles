@@ -7,13 +7,14 @@
   (setq inferior-lisp-program "sbcl")
   (load (expand-file-name "~/quicklisp/slime-helper.el"))
   (add-to-list 'slime-contribs 'slime-indentation)
+  (add-to-list 'slime-contribs 'slime-tramp)
   :config
   (require 'slime-cl-indent)
   (put 'define-package 'common-lisp-indent-function '(as defpackage))
-  :hook
-  (slime-mode . (lambda ()
-                  (unless (slime-connected-p)
-                    (save-excursion (slime)))))
+  ;; :hook
+  ;; (slime-mode . (lambda ()
+  ;;                 (unless (slime-connected-p)
+  ;;                   (save-excursion (slime)))))
   :bind
   (("C-x v p" . surround-print-at-point)
    ("C-x v M-p" . remove-print-at-point)))
