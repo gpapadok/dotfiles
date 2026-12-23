@@ -10,6 +10,10 @@ Personal dotfiles for user `gpapadok`. Three independent tool configs, plus codi
 - `agents/AGENTS.md` — personal global agent instructions, linked to `~/AGENTS.md` and `~/.claude/CLAUDE.md`.
 - `agents/yoda/` — the `yoda` Claude Code plugin (skills in `agents/yoda/skills/`, invoked as `yoda:<skill>`; subagents in `agents/yoda/agents/`, as `yoda:<agent>`), linked to `~/.claude/skills/yoda`, where Claude Code auto-loads it as `yoda@skills-dir`.
 
+## Third-party plugins
+
+Pin every third-party plugin, marketplace, skill or MCP server to a commit (never a branch, tag or auto-update), and review the diff before each pin or bump.
+
 `nix/modules/symlink.nix` creates those links (plus `~/.config/nvim`) as out-of-store symlinks: edits take effect immediately; only adding/removing a link needs a switch.
 
 There is no build/test/lint tooling in this repo — it's declarative config consumed by external tools. "Validating" a change means applying it with the relevant tool (below) and checking it doesn't error.
