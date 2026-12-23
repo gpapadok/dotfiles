@@ -18,6 +18,7 @@
     # br plugin: SessionStart hook injects br rules only in projects with .beads/
     ".claude/skills/br".source = symlink "${dotfiles}/agents/br";
     ".claude/skills/skill-search".source = symlink "${dotfiles}/agents/skills/skill-search";
+    ".claude/skills/audit-history".source = symlink "${dotfiles}/agents/skills/audit-history";
     # third-party skill, read-only from the store; rev is a security-reviewed commit
     ".claude/skills/archify".source = "${pkgs.fetchFromGitHub {
       owner = "tt-a1i";
