@@ -11,12 +11,11 @@ description: Use when implementing a feature or bugfix, or when writing, changin
 2. Run it and watch it fail **for the expected reason**: the feature is missing, not a typo or an
    import error. If it passes immediately, it tests existing behavior; fix the test.
 3. Write the minimal code that passes it. No options or features the test doesn't need.
-4. Run the project's full suite, not just your file. Report every failure by name, including ones
-   you didn't cause.
+4. Run the project's full suite. Report every failure by name, including ones you didn't cause.
 5. Refactor only while green.
 
 Code written before its test: write the test, revert or break the fix and watch the test fail,
-then restore. Throwaway spikes, generated code and declarative config skip test-first; ask when
+then restore by hand. Throwaway spikes, generated code and declarative config skip test-first; ask when
 unsure.
 
 ## A test worth having
@@ -37,9 +36,9 @@ unsure.
 
 - Mock only the slow or external level. Learn the real method's side effects first and keep the
   ones the test depends on real.
-- Never assert on the mock itself (a `*-mock` test id, a call count that isn't the contract).
-- When arguments, counts or ordering are the contract, assert them; one fixture per branch
-  (success, error, malformed).
+- Never assert on the mock itself (a `*-mock` test id). Assert arguments, counts or ordering when,
+  and only when, they are the contract.
+- One fixture per branch (success, error, malformed).
 - Mock responses mirror the complete real structure, not just the fields the test reads.
 - Cleanup only tests need lives in test utilities, never on the production class.
 - Mock setup bigger than the test → use real components.
@@ -48,7 +47,6 @@ unsure.
 
 Before finishing, list realistic mutations of the code: wrong constant or argument, wrong branch,
 missing side effect, empty or default return, missing validation for empty, zero, nil, malformed or
-unauthorized input. Apply the one or two riskiest for real and run the tests. If nothing fails,
-write a test that does. Then undo that edit by hand: never `git checkout`/`git restore` the file,
-which also discards your uncommitted work. Reason through the rest; each should fail at least one
-test.
+unauthorized input. Apply the one or two riskiest for real and run the tests; reason through the
+rest. For any that no test catches, write a test that does. Undo each edit by hand: never
+`git checkout`/`git restore` the file, which also discards your uncommitted work.
