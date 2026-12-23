@@ -22,8 +22,8 @@ return {
   end,
 
   trim_trailing_whitespace = function()
-    local cursor_pos = vim.api.nvim_win_get_cursor(0)
-    vim.cmd('%s/[[:space:]]*$//g')
-    vim.api.nvim_win_set_cursor(0, cursor_pos)
+    local view = vim.fn.winsaveview()
+    vim.cmd('keeppatterns %s/[[:space:]]\\+$//e')
+    vim.fn.winrestview(view)
   end,
 }

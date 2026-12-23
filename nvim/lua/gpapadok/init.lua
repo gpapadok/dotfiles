@@ -12,14 +12,10 @@ helpers.keymaps_set(keys.keymaps, keys.default_opts)
 local config = require("gpapadok.config")
 vim.diagnostic.config(config.diagnostic_config)
 
-for name, cfg in pairs(config.lsp_overrides) do
-  vim.lsp.config(name, cfg)
-end
-
 vim.lsp.enable(config.language_servers)
 
-for _, command in pairs(config.commands) do
-  vim.cmd(command)
+for _, autocommand in ipairs(config.autocommands) do
+  vim.api.nvim_create_autocmd(autocommand[1], autocommand[2])
 end
 
 -- Lazy

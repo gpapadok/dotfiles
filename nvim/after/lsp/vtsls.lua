@@ -10,15 +10,13 @@ return {
         end, result.diagnostics)
       end
 
-      -- Disable checkJs diagnostics for plain JS buffers
-      if filetype == 'javascript' or filetype == 'javascriptreact' then
-        result.diagnostics = {}
-      end
-
       vim.lsp.handlers['textDocument/publishDiagnostics'](err, result, ctx, config)
     end,
   },
+  filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
   settings = {
+    -- No diagnostics for plain JS buffers
+    javascript = { validate = { enable = false } },
     vtsls = {
       tsserver = {
         globalPlugins = {

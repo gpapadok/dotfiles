@@ -1,4 +1,7 @@
 return {
+  autocommands = {
+    { 'BufWritePre', { callback = require('gpapadok.util').trim_trailing_whitespace } },
+  },
   language_servers = {
     'lua_ls',
     'pyright',
@@ -25,17 +28,6 @@ return {
       numhl = {
         [vim.diagnostic.severity.WARN] = 'WarningMsg',
       },
-    },
-  },
-  commands = {
-    'au BufWrite * lua require("gpapadok.util").trim_trailing_whitespace()',
-  },
-  lsp_overrides = {
-    ['*'] = {
-    },
-    -- vue is lost during merge with the default settings if we put filetypes in vtsls.lua
-    vtsls = {
-      filetypes = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' },
     },
   },
 }

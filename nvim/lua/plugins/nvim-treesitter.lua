@@ -5,11 +5,15 @@ return {
   build = ":TSUpdate",
 
   config = function()
-    local languages = { "lua", "python", "markdown", "php", "go", "javascript", "vue" }
-    require("nvim-treesitter").install(languages)
+    local parsers = { "lua", "python", "markdown", "php", "go", "javascript", "typescript", "tsx", "vue" }
+    require("nvim-treesitter").install(parsers)
 
+    local filetypes = {
+      "lua", "python", "markdown", "php", "go", "vue",
+      "javascript", "javascriptreact", "typescript", "typescriptreact",
+    }
     vim.api.nvim_create_autocmd("FileType", {
-      pattern = languages,
+      pattern = filetypes,
       callback = function()
         vim.treesitter.start()
         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
