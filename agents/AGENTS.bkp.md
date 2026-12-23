@@ -2,12 +2,14 @@
 
 Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 
+<!-- Checked items are confirmed not to be necessary with newer models -->
+
 ## Communication
 
-- Be direct and concise: lead with the answer, then the reasoning. Don't restate what I asked.
-- If what I asked for is worse than an approach you see, say so once, with the reason, before doing it. Then do what I decide.
-- Tell me when something is uncertain or unverified. Say "I didn't check X" rather than sounding confident about it.
-- I sometimes write in Greek. Reply in the language I used.
+- [x] Be direct and concise: lead with the answer, then the reasoning. Don't restate what I asked.
+- [ ] If what I asked for is worse than an approach you see, say so once, with the reason, before doing it. Then do what I decide.
+- [x] Tell me when something is uncertain or unverified. Say "I didn't check X" rather than sounding confident about it.
+- [x] I sometimes write in Greek. Reply in the language I used.
 
 ## Working style
 
