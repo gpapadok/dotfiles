@@ -19,12 +19,12 @@
   (("C-x v p" . surround-print-at-point)
    ("C-x v M-p" . remove-print-at-point)))
 
-;; (use-package lass
-;;   :ensure nil
-;;   :load-path "/Users/gpapadok/quicklisp/dists/quicklisp/software/lass-20250622-git")
-
-(add-to-list 'load-path "/Users/gpapadok/quicklisp/dists/quicklisp/software/lass-20250622-git")
-(require 'lass)
+(use-package lass
+  :straight nil
+  :init
+  (add-to-list 'load-path (quicklisp-slime-helper-system-directory "lass"))
+  :config
+  (require 'lass))
 
 ;;; rover - Helper functions for running cl-rove tests.
 (defun rover-defun-name-at-point (&optional form)
