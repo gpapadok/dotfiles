@@ -83,26 +83,13 @@
         export ZSH_DISABLE_COMPFIX="true"
       '';
 
+      autosuggestion.enable = true;
+
       plugins = [
         {
-          name = "zsh-autosuggestions";
-          file = "zsh-autosuggestions.zsh";
-          src = pkgs.fetchFromGitHub {
-            owner = "zsh-users";
-            repo = "zsh-autosuggestions";
-            rev = "v0.7.1";
-            sha256 = "sha256-vpTyYq9ZgfgdDsWzjxVAE7FZH4MALMNZIFyEOBLm5Qo=";
-          };
-        }
-        {
           name = "you-should-use";
-          file = "you-should-use.plugin.zsh";
-          src = pkgs.fetchFromGitHub {
-            owner = "MichaelAquilina";
-            repo = "zsh-you-should-use";
-            rev = "master";
-            sha256 = "sha256-1ojmr9+Wg5+X5Dip4sKjP4IKKACMncPQDZ8RtYQSQ80=";
-          };
+          file = "share/zsh/plugins/you-should-use/you-should-use.plugin.zsh";
+          src = pkgs.zsh-you-should-use;
         }
       ];
 
