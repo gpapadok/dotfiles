@@ -7,6 +7,10 @@ description: Use alongside skill-creator when deciding how to word a skill's rul
 
 Complements `skill-creator`, which owns the process (evals, baselines, description tuning).
 
+- **Test runs need the user's approval.** Before any test (baseline, micro-test, eval, description
+  tuning) totalling more than one agent or `claude -p` run, ask: what it tests, number of runs,
+  model, a cheaper option. Approval covers only those runs; a request to write the skill or run
+  the workflow isn't approval. Declined → continue and report the skill as untested.
 - **No baseline failure, no skill.** Run the tempting task without the skill first. If the agent
   already behaves, there is nothing to write.
 - **Micro-test wording before full scenarios:** fresh context per sample, a no-guidance control,
