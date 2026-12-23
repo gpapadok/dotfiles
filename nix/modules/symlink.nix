@@ -26,6 +26,13 @@
       rev = "81c6be8d87090670c45d08a8f97f9d29c5af0bec";
       hash = "sha256-D8szuLyfSbZgKEwS9YDrVEZKJiK1YeLusSot63dP1sU=";
     }}/archify";
+    # third-party plugin dir, loads as ponytail@skills-dir; rev is a security-reviewed commit
+    ".claude/skills/ponytail".source = pkgs.fetchFromGitHub {
+      owner = "DietrichGebert";
+      repo = "ponytail";
+      rev = "e3ba2aa6f1e6f0bc4d69eb09c9f0d0a93af56156";
+      hash = "sha256-PES5XrSYx0VBXWVHEDRykGy0SAmJfV/luzy8Gfg0aAQ=";
+    };
     # crit plugin dir from the pinned flake input: loads as crit@skills-dir, so skills stay crit:<name>
     ".claude/skills/crit".source = "${crit}/integrations/claude-code";
     # editors
