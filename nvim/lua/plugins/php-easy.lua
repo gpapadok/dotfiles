@@ -17,11 +17,8 @@ return {
     { '--t', '<cmd>PHPEasyInitTrait<cr>', desc = 'PHPEasy Init Trait', ft = 'php' },
     { '--e', '<cmd>PHPEasyInitEnum<cr>', desc = 'PHPEasy Init Enum', ft = 'php' },
 
-    -- { '_c', '<cmd>PHPEasyAppendConstant<cr>', desc = 'PHPEasy Append Constant', ft = 'php', mode = { 'n', 'v' } },
     { '-p', '<cmd>PHPEasyAppendProperty<cr>', desc = 'PHPEasy Append Property', ft = 'php', mode = { 'n', 'v' } },
     { '-m', '<cmd>PHPEasyAppendMethod<cr>', desc = 'PHPEasy Append Method', ft = 'php', mode = { 'n', 'v' } },
-    -- { '__', '<cmd>PHPEasyAppendConstruct<cr>', desc = 'PHPEasy Append Construct', ft = 'php' },
-    -- { '_i', '<cmd>PHPEasyAppendInvoke<cr>', desc = 'PHPEasy Append Invoke', ft = 'php' },
     { '-a', '<cmd>PHPEasyAppendArgument<cr>', desc = 'PHPEasy Append Argument', ft = 'php' },
   },
 }

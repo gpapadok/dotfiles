@@ -1,7 +1,7 @@
 return {
   keymaps = {
     { "n", "<leader>w", "<cmd>write<cr>", { desc = "Save" } },
-    { "n", "<leader>s", "<cmd>source $MYVIMRC<cr>", { desc = "Load init file" } },
+    { "n", "<leader>s", "<cmd>restart<cr>", { desc = "Restart Neovim" } },
 
     { { "v", "x" }, "gy", '"+y', { desc = "Yank to clipboard" } },
     { { "n", "x" }, "gp", '"+p', { desc = "Paste from clipboard" } },
@@ -14,26 +14,10 @@ return {
     { "n", "<leader>df", vim.diagnostic.open_float, { desc = "Show line diagnostics" } },
     { "n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Go to previous diagnostic" } },
     { "n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Go to next diagnostic" } },
-    { "n", "K", vim.lsp.buf.hover, { desc = "Show documentation at point" } },
     { "n", "<leader>rs", ":lsp restart<cr>", { desc = "Restart LSP" } },
 
-    {
-      "v",
-      "<leader>l",
-      function() return ':lua<cr>' end,
-      {
-        desc = 'Evaluate selection as lua',
-        expr = true,
-      },
-    },
-    {
-      "n",
-      "<leader>h",
-      function()
-        vim.cmd('h ' .. vim.fn.input('Doc: '))
-      end,
-      { desc = "Help" },
-    },
+    { "v", "<leader>l", ":lua<cr>", { desc = "Evaluate selection as lua" } },
+    { "n", "<leader>h", ":h ", { desc = "Help", silent = false } },
   },
-  default_opts = { noremap = true, silent = true },
+  default_opts = { silent = true },
 }

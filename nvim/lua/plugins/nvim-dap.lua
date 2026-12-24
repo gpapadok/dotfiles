@@ -44,9 +44,9 @@ return {
     {
       "<leader>dp",
       function() require("dap").set_breakpoint(nil, nil, vim.fn.input("Log point message: ")) end,
-      desc = "Set breakpoint on current line (Dap)",
+      desc = "Set log point on current line (Dap)",
     },
     { "<leader>dr", function() require("dap").repl.open() end, desc = "Open REPL (Dap)" },
-    { "<leader>dl", function() require("dap").run_last() end, desc = "Restart the current frame (?) (Dap)" },
+    { "<leader>dl", function() require("dap").run_last() end, desc = "Run the last debug session again (Dap)" },
   },
 }
