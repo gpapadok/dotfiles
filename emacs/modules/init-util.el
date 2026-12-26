@@ -14,6 +14,9 @@
          ("C-c k" . avy-goto-line)
          ("C-c w" . avy-goto-word-1)))
 
+(use-package treemacs
+  :bind (("C-c d" . treemacs)))
+
 (use-package magit)
 
 (use-package magit-delta
