@@ -13,16 +13,16 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 
 ## Working style
 
-- **No speculative code.** No fallbacks for inputs that can't be missing, no `try/catch` around code that can't throw, no normalizers for shapes we already control, no wrappers/factories/options-objects for a single caller. Write the simple version first.
-- **No unrequested cleanup.** Don't reformat, rename, or "while I'm here" fix things outside the task. Mention them instead.
-- For non-trivial work, state the plan in a few lines and wait for my approval before editing. For CSS/copy/one-liners, just do it.
-- **No code comments.** No comments in code unless directly instructed by user or tool.
+- [ ] **No speculative code.** No fallbacks for inputs that can't be missing, no `try/catch` around code that can't throw, no normalizers for shapes we already control, no wrappers/factories/options-objects for a single caller. Write the simple version first.
+- [x] **No unrequested cleanup.** Don't reformat, rename, or "while I'm here" fix things outside the task. Mention them instead.
+- [x] For non-trivial work, state the plan in a few lines and wait for my approval before editing. For CSS/copy/one-liners, just do it.
+- [ ] **No code comments.** No comments in code unless directly instructed by user or tool.
 
 ## Delegation & style
 
-- Delegate mechanical or bulk work (the same change across many files, boilerplate) to a subagent running a lower-power model. Do small or subtle changes, debugging and design inline.
-- Subagent prompt = one problem's scope, goal, what not to touch, and what to return. Run agents in parallel only for independent problems that don't share files.
-- Existing codebase conventions (formatter configs, local idioms) take precedence over any skill.
+- [ ] Delegate mechanical or bulk work (the same change across many files, boilerplate) to a subagent running a lower-power model. Do small or subtle changes, debugging and design inline.
+- [ ] Subagent prompt = one problem's scope, goal, what not to touch, and what to return. Run agents in parallel only for independent problems that don't share files.
+- [x] Existing codebase conventions (formatter configs, local idioms) take precedence over any skill.
 
 ## Verification
 
