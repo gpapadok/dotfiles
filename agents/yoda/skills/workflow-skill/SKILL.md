@@ -10,7 +10,7 @@ user-invocable: false
 Steps 3 and 4 of the router's steps; the router's steps 1, 2 and 5 apply as written.
 
 3. **Implement** under `yoda:write-skill` and `skill-creator`, one commit per logical change. The
-   code skills (`yoda:test`, `yoda:functional-programming`) don't apply to skill text.
+   code skills (`yoda:test`, `yoda:clean-design`) don't apply to skill text.
 4. **Review and verify.** `yoda:write-skill`'s two reviews are the review. Then check every
    changed skill: frontmatter parses, and each skill, agent and file it references exists. Then run
    the repo's own check (`AGENTS.md`/`CLAUDE.md`).

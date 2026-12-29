@@ -2,7 +2,7 @@
 
 
 Skill-to-skill references (from the check in `AGENTS.md`; `workflow-skill`'s mention of `test` and
-`functional-programming` is a negation, and the standalone leaves are omitted):
+`clean-design` is a negation, and the standalone leaves are omitted):
 
 ```mermaid
 flowchart TD
@@ -29,6 +29,6 @@ flowchart TD
   EP --> DBG
   F --> T[test]
   EP --> T
-  F --> FP[functional-programming]
+  F --> FP[clean-design]
   EP --> FP
 ```

@@ -1,16 +1,4 @@
----
-name: functional-programming
-description: Functional programming for controlling complexity — purity and effect boundaries first, functional style second. Use on every code task in any language, OO and procedural included — writing, refactoring, debugging, designing, reviewing — even when nobody said "functional".
----
-
-# Functional Programming
-
-## The goal: control complexity
-
-The one end is **reducing what you must hold in your head to understand a piece of code**. You
-should be able to follow the flow of information without simulating the whole program in your
-memory. Everything else in this skill is a means to that end, never an end in itself. The
-moment a technique costs more comprehension than it saves, it has stopped doing its job. Drop it.
+# Functional programming
 
 The tools, in order of importance:
 
@@ -24,38 +12,11 @@ The tools, in order of importance:
 5. **ADTs and exhaustive pattern matching** — illegal states unrepresentable, caught at compile
    time.
 
-## The test
+## Purity check
 
-Before writing or accepting any function, ask:
-
-> Can I understand this from its signature and its body alone — or do I need to know what ran
-> before it, what's in some other object's field, or what's in the database right now?
-
-The mechanical form of the same check is **referential transparency**: you can replace any call
+The mechanical form of the purity check is **referential transparency**: you can replace any call
 with the value it returned and the program behaves identically. If substituting the result
 changes anything, the function is doing something its signature doesn't admit to.
-
-## The syntax trap
-
-**Functional style without purity is imperative code in a costume.**
-
-```js
-// Looks functional. Is not.
-const totals = orders.map(o => {
-  const rate = taxRates[o.region];   // reads ambient mutable state
-  db.markProcessed(o.id);            // I/O in the middle of a map
-  runningTotal += o.amount;          // mutates an outer binding
-  return o.amount * (1 + rate);
-});
-```
-
-The `map` is decoration: the effects still have to be replayed in order, and are now *harder*
-to see than in a plain loop. Change what the code does first, then express it in functional style.
-
-The converse matters just as much: **genuinely functional code is entirely possible in a
-class-based OO language.** A class whose instances are immutable and whose methods are pure
-mappings over their inputs is functional code. A frozen dataclass or `record` plus free
-functions is functional code. Syntax is sugar; observable behavior is what decides.
 
 ## Primary concern: purity and effect boundaries
 
@@ -105,8 +66,15 @@ boring and thin: it is allowed to be imperative — that is its job, not a failu
   that's the actual bug's address.
 
 **Reviewing:**
-- Apply the test question to each function. Then count: how many functions in this diff could be
+- Apply `SKILL.md`'s function test to each function. Then count: how many functions in this diff could be
   called from a test with no setup at all? That number is the score.
+
+## Data-oriented programming
+
+- What crosses a module boundary or I/O is plain data without methods.
+- Validate its schema once, at the boundary. The total constructor is that validation: it parses
+  raw input and returns the plain data.
+- No class per entity when a record is enough.
 
 ## Secondary concern: functional style
 
@@ -130,7 +98,8 @@ it genuinely reads better.
 - **Composition and pipelines** of small named steps, so the pipeline reads as the spec.
 - **Expressions over statements** — conditionals, `match`/exhaustive `switch` and destructuring
   that yield a value. Don't assign in branches and read the result after.
-- **Data-driven dispatch** — a map from key to function instead of a `switch` that calls.
+- **Data-driven dispatch** — when new variants arrive often, a map from key to function
+  instead of a `switch` that calls.
 
 ### Readability is the tiebreak
 
@@ -163,14 +132,8 @@ Not violations:
   free; never restructure a module to avoid a log line.
 - **Hot paths.** In-place mutation for measured performance is a legitimate trade. Confine it,
   name it, keep the surrounding interface pure.
-- **Pre-existing stateful code.** Don't crusade. Make the piece you're touching pure and leave
-  the boundary slightly cleaner than you found it.
 
-Back off entirely when — each means you reached for form instead of changing behavior:
+Also back off when:
 
-- The pure version is meaningfully longer than the impure one.
 - You added a type whose only job is to describe an effect the shell could have just performed.
 - You're threading a parameter through five call sites so one leaf can stay pure.
-- A reviewer would need a term that appears nowhere else in the codebase. Machinery from
-  functional languages exists there because a compiler enforces something; imported without that
-  enforcement, it is ceremony without the guarantee.

@@ -11,6 +11,9 @@ A skill references only skills of a lower layer. A skill's layer is what its `SK
 A leaf never mentions an orchestrator and never calls another leaf; composites and workflows do
 the sequencing. Code two skills share becomes a leaf, not a file one skill reads from another.
 
+A skill's `references/` belongs to it alone and names no `yoda:` skill
+(`grep -r 'yoda:' skills/*/references` prints nothing).
+
 Check: `grep -o 'yoda:[a-z-]*' skills/*/SKILL.md | sort -u` lists each skill's references; a
 reference to a skill of the same or a higher layer is a violation (a skill with no output lines is
 a leaf).

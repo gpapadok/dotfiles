@@ -29,7 +29,7 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 1. Re-read the task's text; your memory of it is a summary. Note the SHA from `git rev-parse HEAD`
    as the task's BASE, and write that literal SHA into later commands and prompts: shell variables
    don't survive between Bash calls, and an empty BASE turns the diff into `..HEAD`, which is empty.
-2. Implement it under `yoda:test` and `yoda:functional-programming`, comparing every
+2. Implement it under `yoda:test` and `yoda:clean-design`, comparing every
    `Expected:` line against real output.
    - Code is wrong → `yoda:debug`.
    - Plan is wrong → make the smallest change that satisfies the spec and append
@@ -42,7 +42,7 @@ branch (merge, push to a shared branch, publish), or a plan so broken that every
 
 **Subagent mode,** in addition:
 - Dispatch prompt: where the task fits (one line); "read Task N in `<plan path>`, it is your
-  requirements"; "invoke `yoda:functional-programming` and `yoda:test` first"; interfaces and
+  requirements"; "invoke `yoda:clean-design` and `yoda:test` first"; interfaces and
   rulings from earlier tasks it touches; the report contract: status
   (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED), commits, one-line test result, mutations
   run and the test that caught each, concerns. No session history. It must not spawn subagents,

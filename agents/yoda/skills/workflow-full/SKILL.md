@@ -18,7 +18,7 @@ Steps 3 and 4 of the router's steps; the router's steps 1, 2 and 5 apply as writ
 
 3. **Implement.** With a plan, run `yoda:execute-plan` (with `step` if it was given). A small
    ticket with no plan is implemented inline. Either way, work under `yoda:test` and
-   `yoda:functional-programming`. If the work item's type is `bug` (the ticket's type), run
+   `yoda:clean-design`. If the work item's type is `bug` (the ticket's type), run
    `yoda:debug` first, then fix test-first.
 4. **Review and verify.** Review in a clean context: `yoda:execute-plan`'s final review is this
    review; without it, run `yoda:review` on the most capable model over the branch. Then run the
