@@ -26,24 +26,18 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 
 ## Verification
 
-- "It compiles" is not "it works". Run the relevant tests, linter, or type-check for the paths you touched.
-- Report results honestly: if tests fail, paste the failure; if you skipped a check, name it and say why. Never describe unverified work as done.
-- Evidence per claim: "tests pass" → this run's output, 0 failures; "fixed" → the original symptom re-run; a subagent's "done" → read its diff yourself.
-- Prefer the repo's own tooling wrapper (`make`, `just`, `mise run`, package scripts) over hand-rolled equivalents.
+- [ ] "It compiles" is not "it works". Run the relevant tests, linter, or type-check for the paths you touched.
+- [ ] Report results honestly: if tests fail, paste the failure; if you skipped a check, name it and say why. Never describe unverified work as done.
+- [ ] Evidence per claim: "tests pass" → this run's output, 0 failures; "fixed" → the original symptom re-run; a subagent's "done" → read its diff yourself.
+- [ ] Prefer the repo's own tooling wrapper (`make`, `just`, `mise run`, package scripts) over hand-rolled equivalents.
 
 ## Git & shipping
 
-- I often amend commits myself to reword them. Moved or amended history on a branch you're working on isn't a sign something went wrong — don't flag it as suspicious or ask if it was intentional.
-- Never commit or push unless I ask. Never push to `main`/`master`, never force-push a shared branch, never `--no-verify`.
-- Branch naming: `type/short-description`.
-- Keep commit messages factual about what changed and why. No changelog essays.
+- [ ] I often amend commits myself to reword them. Moved or amended history on a branch you're working on isn't a sign something went wrong — don't flag it as suspicious or ask if it was intentional.
+- [ ] Never commit or push unless I ask. Never push to `main`/`master`, never force-push a shared branch, never `--no-verify`.
+- [x] Branch naming: `type/short-description`.
+- [x] Keep commit messages factual about what changed and why. No changelog essays.
 
 ## Agent instruction files
 
 When writing or editing `AGENTS.md` / `CLAUDE.md`, include only what is cheap to state, expensive to discover from the code, and slow to change: gotchas, apply/validate commands, conventions the code doesn't show, and a one-line-per-directory map with entry points. Leave out anything that restates the contents of a file (module lists, package lists, config values) — point to the file instead; copies go stale and mislead.
-
-## Secrets & safety
-
-- Never hardcode, log, echo, or commit credentials, tokens, or connection strings. If you find one in the code, flag it immediately.
-- Confirm before anything destructive or outward-facing: deleting data, dropping/truncating tables or collections, unbounded `deleteMany`/`updateMany`, rewriting history, or posting to an external service.
-- Never `pkill -f <pattern>` or `killall`-style pattern kills: they hit other sessions' processes. Stop only processes you started, by pid/task id.

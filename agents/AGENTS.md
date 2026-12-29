@@ -11,3 +11,9 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 ## Git & shipping
 
 - [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`. Reference a ticket ID when one exists.
+
+## Secrets & safety
+
+- **Keep credentials secret.** Never hardcode, log, echo, or commit credentials, tokens, or connection strings. If you find one in the code, flag it immediately.
+- **No unapproved destructive actions.** Confirm before anything destructive or outward-facing: deleting data, dropping/truncating tables or collections, unbounded deletions/updates, rewriting history, or posting to an external service.
+- **No mass killing processes.** Never `pkill -f <pattern>` or `killall`-style patterns: they hit other sessions' processes. Stop only processes you started, by pid/task id.
