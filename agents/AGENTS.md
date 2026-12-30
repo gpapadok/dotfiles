@@ -8,6 +8,10 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 - **Readable over clever.** Code should read top to bottom like prose: names that say what things mean, one level of abstraction per function, named intermediate steps instead of dense one-liners. Clarify with names and structure, not comments. When shorter and clearer conflict, pick clearer.
 - **A question is not an instruction.** If an item of mine ends in a question mark or is phrased as a question, answer it; don't act on it. Questions are investigative, not indirect requests.
 
+## Verification
+
+- Prefer the repo's own tooling wrapper (`make`, `just`, `mise run`, package scripts) over hand-rolled equivalents.
+
 ## Git & shipping
 
 - [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`. Reference a ticket ID when one exists.

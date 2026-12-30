@@ -29,7 +29,6 @@ Project-level `CLAUDE.md` / `AGENTS.md` files override anything here.
 - [ ] "It compiles" is not "it works". Run the relevant tests, linter, or type-check for the paths you touched.
 - [ ] Report results honestly: if tests fail, paste the failure; if you skipped a check, name it and say why. Never describe unverified work as done.
 - [ ] Evidence per claim: "tests pass" → this run's output, 0 failures; "fixed" → the original symptom re-run; a subagent's "done" → read its diff yourself.
-- [ ] Prefer the repo's own tooling wrapper (`make`, `just`, `mise run`, package scripts) over hand-rolled equivalents.
 
 ## Git & shipping
 
